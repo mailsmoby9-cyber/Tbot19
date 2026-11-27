@@ -15,6 +15,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Unpack zip
+        run: |
+          for f in *.zip; do unzip -o "$f"; done
+          ls -la
+
       - name: Setup JDK 21
         uses: actions/setup-java@v4
         with:

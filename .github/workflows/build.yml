@@ -5,6 +5,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unpack project zip if the files were uploaded as an archive
+        run: |
+          if [ -z "$(find . -maxdepth 3 -name settings.gradle -not -path './.git/*' | head -n1)" ]; then
+            z=$(find . -maxdepth 1 -name '*.zip' | head -n1)
+            if [ -n "$z" ]; then
+              echo "Unpacking $z"
+              mkdir -p _src
+              unzip -q -o "$z" -d _src
+            fi
+          fi
       - name: Locate Gradle project
         id: loc
         run: |
